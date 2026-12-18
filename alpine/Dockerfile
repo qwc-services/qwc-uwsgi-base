@@ -2,7 +2,9 @@
 
 FROM alpine:3.23
 
-RUN apk add --no-cache --update shadow python3 uwsgi uwsgi-python3
+RUN \
+  apk --no-cache --update upgrade && \
+  apk add --no-cache --update shadow python3 uwsgi uwsgi-python3
 COPY --from=ghcr.io/astral-sh/uv:alpine3.23 /usr/local/bin/uv /usr/local/bin/uvx /bin/
 
 ENV UV_COMPILE_BYTECODE=1
