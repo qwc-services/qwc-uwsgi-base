@@ -2,14 +2,19 @@
 
 FROM ubuntu:24.04
 
-# Set locale (i.e. for psql client_encoding)
-RUN apt-get update && apt-get install -y locales \
-    && locale-gen en_US.UTF-8
-ENV LOCALE en_US
+RUN \
+    export DEBIAN_FRONTEND=noninteractive && \
+    apt-get update && \
+    apt-get upgrade -qy && \
+    apt-get install -qy locales python3 uwsgi uwsgi-plugin-python3 ca-certificates && \
+    apt-get clean
 
-RUN export DEBIAN_FRONTEND=noninteractive && apt-get update && apt-get install -qy uwsgi uwsgi-plugin-python3 ca-certificates
 # Ubuntu 24.04 is based on Debian trixie -> update uv image when available
 COPY --from=ghcr.io/astral-sh/uv:bookworm /usr/local/bin/uv /usr/local/bin/uvx /bin/
+
+# Set locale (i.e. for psql client_encoding)
+RUN locale-gen en_US.UTF-8
+ENV LOCALE en_US
 
 ENV UV_COMPILE_BYTECODE=1
 
